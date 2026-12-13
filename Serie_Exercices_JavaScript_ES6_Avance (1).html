@@ -1,0 +1,75 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Série JavaScript ES6</title>
+<style>
+body{margin:0;background:#f4f7fb;color:#1f2937;font:16px/1.6 Arial}.head{background:#172554;color:white;padding:40px 20px}.wrap{max-width:1000px;margin:auto}.card{background:white;margin:20px 0;padding:25px;border-radius:14px;box-shadow:0 5px 20px #00000010}h1{margin:8px 0}h2{color:#172554;border-bottom:1px solid #ddd;padding-bottom:8px}h3{color:#2563eb}pre{background:#f8fafc;border:1px solid #d5dce8;padding:15px;border-radius:8px;overflow:auto}code{background:#eff6ff;color:#1d4ed8;padding:2px 5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.box{background:#f8fafc;padding:14px;border-radius:9px}.tag{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:3px 8px;border-radius:12px;margin:2px;font-size:12px}.note{background:#eff6ff;border-left:4px solid #2563eb;padding:12px;margin-top:15px}.warn{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px}@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header class="head"><div class="wrap"><small>JavaScript ES6 — TP</small><p>Pratiquer les notions ES6.</p></div></header>
+<main class="wrap">
+
+<section class="card"><h2>Exercice 1 — Gestion d'une formation</h2>
+<p>Créer une application qui gère des stagiaires d'un centre de formation.</p>
+<span class="tag">class</span><span class="tag">constructor</span><span class="tag">template literals</span><span class="tag">destructuring</span><span class="tag">map</span><span class="tag">filter</span><span class="tag">find</span><span class="tag">ternaire</span>
+<h3>1. Classe Stagiaire</h3><p>Créer une classe <code>Stagiaire</code> avec <code>nom</code>, <code>age</code>, <code>filiere</code> et <code>note</code>. Ajouter une méthode <code>info()</code>.</p>
+<pre>const s1 = new Stagiaire("Sara", 22, "Développement", 15);
+console.log(s1.info());</pre>
+<h3>2. Liste</h3><pre>const stagiaires = [
+ new Stagiaire("Sara",22,"Développement",15),
+ new Stagiaire("Yassine",25,"Data",11),
+ new Stagiaire("Imane",21,"Développement",17),
+ new Stagiaire("Omar",28,"Réseaux",9)
+];</pre>
+<h3>3. Travail</h3><ol><li>Afficher uniquement les noms avec <code>map()</code>.</li><li>Afficher les notes ≥ 12 avec <code>filter()</code>.</li><li>Trouver le premier stagiaire âgé de plus de 24 ans avec <code>find()</code>.</li><li>Utiliser le destructuring pour récupérer <code>nom</code> et <code>note</code>.</li><li>Afficher « Admis » ou « Non admis » avec le ternaire.</li></ol>
+<div class="note"><b>Défi :</b> créer une fonction fléchée <code>afficherStagiaire</code> qui reçoit un objet destructuré.</div></section>
+
+<section class="card"><h2>Exercice 2 — Gestion des employés</h2>
+<p>Une entreprise veut analyser les employés et leurs salaires.</p>
+<span class="tag">nested destructuring</span><span class="tag">spread</span><span class="tag">map</span><span class="tag">filter</span><span class="tag">find</span><span class="tag">arrow</span>
+<pre>const employes = [
+ {nom:"Rami",poste:"Développeur",salaire:9000,
+  adresse:{ville:"Rabat",quartier:"Agdal"}},
+ {nom:"Fatihi",poste:"Designer",salaire:7500,
+  adresse:{ville:"Salé",quartier:"Hay Salam"}},
+ {nom:"Chakib",poste:"Manager",salaire:12000,
+  adresse:{ville:"Rabat",quartier:"Souissi"}}
+];</pre>
+<ol><li>Avec le destructuring imbriqué, récupérer <code>nom</code>, <code>poste</code> et <code>ville</code>.</li><li>Créer un tableau des noms avec <code>map()</code>.</li><li>Récupérer les salaires > 8000 avec <code>filter()</code>.</li><li>Trouver le premier Manager avec <code>find()</code>.</li><li>Afficher une phrase avec un template literal.</li><li>Créer une copie de Rami avec un salaire de 10000 en utilisant le spread sans modifier l'original.</li></ol>
+<pre>const nouveauProfil = {...employes[0], salaire:10000};</pre>
+</section>
+
+<section class="card"><h2>Exercice 3 — Bibliothèque numérique</h2>
+<p>Créer un mini système de bibliothèque en séparant le code dans deux fichiers.</p>
+<span class="tag">import/export</span><span class="tag">default export</span><span class="tag">named export</span><span class="tag">class</span><span class="tag">map</span><span class="tag">filter</span><span class="tag">find</span>
+<h3>Fichier <code>Livre.js</code></h3><p>Créer une classe <code>Livre</code> avec <code>titre</code>, <code>auteur</code>, <code>annee</code>, <code>disponible</code> et une méthode <code>description()</code>. Exporter la classe par défaut.</p>
+<p>Créer aussi et exporter comme named exports :</p>
+<pre>const nomBibliotheque = "Bibliothèque CMC";
+
+function afficherMessage(message) {
+    console.log(message);
+}</pre>
+<h3>Fichier <code>main.js</code></h3><ol><li>Importer la classe par défaut.</li><li>Importer <code>nomBibliotheque</code> et <code>afficherMessage</code>.</li><li>Créer 5 livres.</li><li>Afficher les descriptions avec <code>map()</code>.</li><li>Afficher les livres disponibles avec <code>filter()</code>.</li><li>Rechercher un livre par titre avec <code>find()</code>.</li></ol>
+<div class="warn"><b>Important :</b> utiliser <code>&lt;script type="module"&gt;</code> et lancer le projet avec un serveur local.</div></section>
+
+<section class="card"><h2>Exercice 4 — Organisation d'événements</h2>
+<p>Une association organise des événements et doit gérer ses participants.</p>
+<span class="tag">destructuring</span><span class="tag">spread</span><span class="tag">filter</span><span class="tag">map</span><span class="tag">find</span><span class="tag">ternaire</span><span class="tag">arrow</span>
+<pre>const evenements = [
+ {titre:"Hackathon Web",ville:"Rabat",capacite:50,
+  participants:[
+   {nom:"Sara",age:22,confirme:true},
+   {nom:"Omar",age:25,confirme:false},
+   {nom:"Imane",age:21,confirme:true}
+ ]},
+ {titre:"Data Challenge",ville:"Casablanca",capacite:30,
+  participants:[
+   {nom:"Yassine",age:24,confirme:true},
+   {nom:"Nadia",age:27,confirme:true}
+ ]}
+];</pre>
+<ol><li>Avec le destructuring imbriqué, afficher le titre et la ville du premier événement.</li><li>Pour chaque événement, utiliser <code>filter()</code> pour récupérer les participants confirmés.</li><li>Utiliser <code>map()</code> pour obtenir uniquement leurs noms.</li><li>Afficher « Inscription ouverte » ou « Événement complet » avec le ternaire.</li><li>Ajouter un participant avec le spread sans modifier le tableau original.</li><li>Créer <code>chercherParticipant(nom)</code> avec une fonction fléchée et <code>find()</code>.</li></ol>
+<pre>const nouveauxParticipants = [
+ ...evenements[0].participants,
+ {nom:"Hassan",age:23,confirme:true}
+];</pre>
+</section>
+
+</main></body></html>
